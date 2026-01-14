@@ -1,0 +1,188 @@
+giờ nè, tui muốn tạo 1 dự án để code trong vscode luôn, trong này vừa có lý thuyết nè, rồi phân tích ta sẽ áp dụng như thế nào đối với bài toán của chúng ta,... tui muốn kiểu ghi chép lại vừa ghi vừa học vừa thực hành trong 1 project ấy
+tui đã có trong tay cuốn sách "Speech and Language Processing" (3rd Edition Draft) của Dan Jurafsky và James H. Martin.
+và data là https://huggingface.co/datasets/kotorii1/EnVi-Tech-Reasoning-SFT
+
+Ý tưởng này **"chuẩn cơm mẹ nấu"** luôn! Đây chính xác là cách các Data Scientist và AI Engineer chuyên nghiệp làm việc: Vừa nghiên cứu (Research), vừa thử nghiệm (Experiment), vừa ghi chú lại kết quả.
+
+Để làm được việc "vừa ghi lý thuyết, vừa phân tích, vừa code" trong VS Code, công cụ tuyệt vời nhất chính là **Jupyter Notebook (`.ipynb`)**.
+
+Mình sẽ thiết kế cho bạn một cấu trúc dự án (Project Structure) chuẩn chỉnh để bạn "chiến" bộ data 15k dòng kia theo lộ trình học NLP nhé.
+
+---
+
+### 1. Chuẩn bị công cụ ("Vũ khí")
+
+Trong VS Code, bạn cần cài đặt các Extension sau (nếu chưa có):
+
+1. **Python** (của Microsoft).
+2. **Jupyter** (để chạy các file `.ipynb` ngay trong VS Code).
+3. **Markdown All in One** (để viết lý thuyết, công thức toán học đẹp như sách giáo khoa).
+
+---
+
+### 2. Cấu trúc thư mục dự án (Project Tree)
+
+Bạn tạo một thư mục tên là `LearnNLP_EnVi_Tech`, bên trong tổ chức như sau. Đây là cấu trúc tiêu chuẩn để không bị "loạn" khi dự án lớn dần.
+
+```text
+LearnNLP_EnVi_Tech/
+├── data/                   # Chứa bộ dữ liệu 15k dòng của bạn
+│   ├── raw/                # Dữ liệu gốc tải về (json/csv)
+│   └── processed/          # Dữ liệu đã làm sạch
+├── notebooks/              # NƠI BẠN LÀM VIỆC CHÍNH (Vừa học vừa code ở đây)
+│   ├── 01_Text_Processing_Regex.ipynb   # Ứng dụng Chương 2
+│   ├── 02_Vector_Semantics.ipynb        # Ứng dụng Chương 6
+│   ├── 03_Machine_Translation.ipynb     # Ứng dụng Chương 9, 10, 13
+│   └── 04_RAG_Chatbot.ipynb             # Ứng dụng Chương 14
+├── references/             # Chứa file PDF sách "Speech and Language Processing"
+├── src/                    # Chứa code Python thuần (khi muốn đóng gói thành tool)
+├── .gitignore
+├── README.md
+└── requirements.txt        # Danh sách thư viện (pandas, torch, transformers...)
+
+```
+
+---
+
+### 3. Chi tiết nội dung từng Notebook (Lộ trình "Cook")
+
+Ở mỗi file Notebook, bạn sẽ chia làm 3 phần: **Lý thuyết (Markdown)** -> **Phân tích (Markdown)** -> **Code (Python)**.
+
+#### **File: `01_Text_Processing_Regex.ipynb**`
+
+* **Lý thuyết (Từ sách Chương 2):**
+* Tóm tắt Regex là gì? Tokenization là gì?
+* Chép một vài công thức hoặc định nghĩa quan trọng vào.
+
+
+* **Phân tích bài toán:**
+* "Data mình cào từ API nên có thể dính thẻ HTML, dính ký tự lạ `\n`, `\t`. Mình cần dùng Regex để lọc..."
+* "Tiếng Việt và Tiếng Anh tách từ khác nhau thế nào?"
+
+
+* **Code thực hành:**
+* Load data 15k dòng.
+* Viết hàm `clean_text(text)`.
+* Dùng thư viện `underthesea` hoặc `pyvi` để tách từ tiếng Việt.
+
+
+
+#### **File: `02_Vector_Semantics.ipynb**`
+
+* **Lý thuyết (Từ sách Chương 6):**
+* Giải thích Word Embedding.
+* Vẽ hình minh họa Vector (dùng Markdown chèn ảnh).
+
+
+* **Phân tích:**
+* "Mình muốn xem máy tính hiểu từ 'latency' có gần nghĩa với 'delay' trong bộ data này không?"
+
+
+* **Code thực hành:**
+* Dùng `Gensim` train Word2Vec.
+* Tìm `model.most_similar("transformer")` xem nó ra gì.
+
+
+
+#### **File: `03_Machine_Translation.ipynb**` (Món chính)
+
+* **Lý thuyết (Từ sách Chương 9, 10, 13):**
+* Sơ đồ Encoder-Decoder.
+* Fine-tuning là gì? Tại sao không train từ đầu?
+
+
+* **Phân tích:**
+* "Data 15k dòng là ít, nên ta sẽ dùng model `Helsinki-NLP` hoặc `VinAI` đã pre-train sẵn, sau đó dạy nó học thêm từ vựng Tech."
+
+
+* **Code thực hành:**
+* Dùng `HuggingFace Transformers`.
+* Chia tập Train/Test.
+* Chạy training loop.
+* In ra kết quả dịch trước và sau khi học.
+
+
+
+---
+
+### 4. Mẫu trình bày một Notebook (Copy vào VS Code để thử)
+
+Đây là template mẫu cho file `.ipynb` để bạn thấy nó "vừa học vừa làm" sướng thế nào. Bạn copy đoạn dưới, tạo file `test.ipynb` trong VS Code để xem thử nhé:
+
+```markdown
+# Bài 1: Làm sạch dữ liệu và Tokenization
+
+## 1. Lý thuyết (Dựa trên Chương 2 - SLP Book)
+**Regular Expressions (Regex)** là ngôn ngữ để mô tả các mẫu văn bản...
+**Tokenization** là bước cắt chuỗi ký tự thành các đơn vị có nghĩa (token).
+
+> *Ghi chú: Tiếng Anh tách bằng khoảng trắng, Tiếng Việt cần ghép từ ghép (ví dụ: "xử lý" là 1 token).*
+
+## 2. Phân tích dữ liệu En-Vi Tech
+Dữ liệu hiện tại có 15,000 cặp câu.
+- **Thách thức:** Chứa nhiều thuật ngữ tiếng Anh trong câu tiếng Việt (VD: "Code này bị bug").
+- **Chiến lược:** Không được lower-case bừa bãi các tên riêng công nghệ (PascalCase, camelCase).
+
+## 3. Thực hành (Coding)
+
+```
+
+```python
+# Cell Code 1: Import thư viện
+import pandas as pd
+import re
+
+# Load dữ liệu
+data = pd.read_json('../data/raw/en_vi_tech.json') # Ví dụ
+data.head()
+
+```
+
+```markdown
+### Nhận xét dữ liệu
+Dữ liệu cột `vi` đang bị lỗi font hoặc dính ký tự `&nbsp;`. Cần viết hàm xử lý ngay dưới đây.
+
+```
+
+```python
+# Cell Code 2: Hàm làm sạch
+def clean_text(text):
+    text = re.sub(r'&nbsp;', ' ', text)
+    # ... code tiếp ...
+    return text
+
+# Apply
+data['vi_clean'] = data['vi'].apply(clean_text)
+print("Đã làm sạch xong!")
+
+```
+
+---
+
+### 5. Bắt đầu ngay thôi!
+
+Bạn mở Terminal trong VS Code lên và chạy các lệnh này để khởi tạo dự án nhé:
+
+```bash
+# 1. Tạo thư mục dự án
+mkdir LearnNLP_EnVi_Tech
+cd LearnNLP_EnVi_Tech
+
+# 2. Tạo môi trường ảo (để cài thư viện không ảnh hưởng máy chính)
+python -m venv venv
+
+# 3. Kích hoạt môi trường (Windows)
+.\venv\Scripts\activate
+# (Nếu dùng Mac/Linux: source venv/bin/activate)
+
+# 4. Cài các thư viện cần thiết ban đầu
+pip install pandas numpy matplotlib seaborn jupyter notebook scikit-learn
+
+# 5. Mở VS Code tại đây
+code .
+
+```
+
+Sau khi VS Code mở lên, bạn tạo các folder như mình hướng dẫn ở phần 2, ném file PDF sách vào folder `references`, ném file data 15k dòng vào `data` và bắt đầu tạo file notebook đầu tiên!
+
+Bạn thấy flow này ổn không? Nếu ổn thì triển khai folder `data` trước đi
